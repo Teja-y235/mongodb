@@ -1,0 +1,24 @@
+import java.lang.reflect.Method;
+
+class Box<T> {
+    private T value;
+
+    public void set(T value) {
+        this.value = value;
+    }
+
+    public T get() {
+        return value;
+    }
+}
+
+public class GenericsDebug {
+    public static void main(String[] args) throws Exception {
+
+        Box<Integer> intBox = new Box<>();
+        intBox.set(100);
+        Method m = Box.class.getMethod("set", Object.class);
+        m.invoke(intBox, 200);
+        System.out.println("Value in Box: " + intBox.get());
+    }
+}
